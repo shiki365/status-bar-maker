@@ -2,10 +2,10 @@
  * css.v1.js - state -> custom CSS for an OBS browser source (no UI)
  *
  * Target page: https://ccfolia.com/rooms/{room}/characters/{character}
- * DOM, read from CCFOLIA's bundle (2026-09-14):
+ * DOM, read from CCFOLIA's bundle (2026-09-14; seen on the page of 1.38.7, 2026-12-24):
  *
  *   #root > div(padding 8px) > div(flex)
- *     span.MuiBadge-root > div.MuiAvatar-root > div > div.MuiAvatar-root > img.MuiAvatar-img
+ *     span.MuiBadge-root > div.MuiAvatar-root > button > div.MuiAvatar-root > img.MuiAvatar-img   (a div for the button before 1.38)
  *                        + span.MuiBadge-badge            (initiative; .MuiBadge-invisible when 0)
  *     div > div[variant="bar"]                             (the first 8 statuses)
  *       div                                                one status ("row")
@@ -13,6 +13,7 @@
  *         div(16px)      > div (track, opacity .38) + div (fill, style="width: N%")
  *
  * span[color="secondary"] is set when value / max <= 0.8.
+ * Until the character arrives, the page shows "HP 0/0", "MP 0/0", "SAN 0/0" without a style on the fills, and /ccfolia.png.
  * The fill's style attribute serializes as "width: 83.3333%;", so remaining-ratio
  * thresholds are matched with [style^="width: 8"] style selectors.
  *
@@ -274,6 +275,36 @@
     w.add(host, decls);
   }
 
+  // ---------------------------------------------------------------- guide
+
+  /**
+   * What to change, said in the picture itself, for the two ways this page fails:
+   *  - another page is open. Each is told apart by something only it has, never by the lack of something, or a change at
+   *    CCFOLIA could put the guide on a stream. (1.38.7: body.noscroll = room; a drawer first under #root > div = /chat;
+   *    a header right under #root = the rest; body.transparent = this page.)
+   *  - the character never arrives. This page does not sign in as a guest by itself (the room and /chat do), so in a browser
+   *    that has never been in a room it keeps its stand-in: "HP 0/0" and /ccfolia.png. While it loads it looks the same,
+   *    so this one waits longer.
+   * The real URL stays out of it: it would be seen on the stream. Not while the mouse is on it ("Interact" in OBS).
+   */
+  function guideRules(st, w, keyframe) {
+    if (!st.guide.url) return;
+    const body = "html:not(:hover) > body";
+    const look = (text, wait) => ({
+      content: cssString(text), position: "fixed", left: "0", right: "0", top: "0", "z-index": "2147483647", "box-sizing": "border-box", padding: "0.5em 0.8em",
+      background: "rgba(24, 20, 16, 0.94)", "border-left": "5px solid #ffb02e", "pointer-events": "none", "white-space": "pre-line", "overflow-wrap": "anywhere",
+      color: "#ffffff", "-webkit-text-fill-color": "#ffffff", font: '700 clamp(9px, min(3.8vw, 9.5vh), 14px)/1.45 "Yu Gothic UI", "Meiryo", sans-serif', "text-align": "left",
+      animation: `sb-guide 0.4s ease-out ${wait}s both`,
+    });
+    w.comment(t("うまく映らないときの案内（ふつうに映っているときは出ません）"));
+    w.add([`${body}.noscroll::after`, `${body}:not(.transparent) > #root > div > .MuiDrawer-root:first-child::after`,
+      `${body}:not(.transparent):not(.noscroll) > #root > div > header.MuiAppBar-root::after`, `${body}:not(.transparent) > #root > header.MuiAppBar-root::after`],
+      look(t("キャラの画面ではないページが開いています。") + "\n" + t("OBS のブラウザソースの URL を、キャラの URL にしてください。") + "\n" + t("https://ccfolia.com/rooms/{ルームID}/characters/{キャラクターID}"), 3));
+    w.add(`${body}.transparent:has(${SEL.row}):has(${SEL.badge} img[src$="/ccfolia.png"]):not(:has(${SEL.row}${PART.fill}[style]))::after`,
+      look(t("キャラの情報が届いていません。") + "\n" + t("ブラウザソースの URL を、いったんルームの URL にしてください。ルームの画面が映ったら、キャラの URL に戻します（1 回で済みます）。") + "\n" + t("https://ccfolia.com/rooms/{ルームID}"), 10));
+    keyframe("sb-guide", "from { opacity: 0; }");
+  }
+
   // ---------------------------------------------------------------- build
 
   function build(st, opts) {
@@ -518,6 +549,7 @@
       window.BarDeco.damage(ctx);
       window.BarDeco.alerts(ctx);
     }
+    guideRules(st, w, ctx.keyframe);
 
     for (const [name, body] of ctx.keyframes) w.raw(`@keyframes ${name} { ${body} }`);
     return w.out.join("\n") + "\n";

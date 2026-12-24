@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script src="i18n.v1.js"></script>
-<script src="lang.en.v1.js?v=3"></script>
-<script src="lang.ko.v1.js?v=3"></script>
+<script src="lang.en.v1.js?v=4"></script>
+<script src="lang.ko.v1.js?v=4"></script>
 <script src="theme.v1.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ステータスバーメーカー | ココフォリア × OBS</title>
@@ -596,6 +596,12 @@
       </fieldset>
 
       <fieldset>
+        <legend>うまく映らないときの案内</legend>
+        <div class="row wide"><label class="check"><input type="checkbox" data-bind="guide.url"> 直し方を、映像の中に出す</label></div>
+        <p class="desc">キャラの画面でないページを開いているときや、ココフォリアから数値が届かないとき（「HP 0/0」のまま）に、直し方を出します。ふつうに映っているときは何も出ません。</p>
+      </fieldset>
+
+      <fieldset>
         <legend>プロジェクト</legend>
         <div class="row wide"><span class="btns">
           <button type="button" id="saveProject">プロジェクトを保存</button>
@@ -665,14 +671,14 @@
         <li data-i18n>ソースを追加 →「ブラウザ」。URL にキャラの URL を入れます：<br><code>https://ccfolia.com/rooms/{ルームID}/characters/{キャラクターID}</code></li>
         <li data-i18n>幅と高さに、上に出ている <b>ブラウザソースの大きさ</b> を入れます。</li>
         <li>「カスタム CSS」の中身を全部消して、コピーした CSS を貼り付けます。</li>
-        <li>真っ白のままなら、ソースを右クリック →「対話」でココフォリアにログインしてルームに入ります（1 回やれば覚えています）。</li>
+        <li data-i18n>数値が「HP 0/0」のまま変わらないときは、OBS の中のブラウザが、まだそのルームに入っていません。いったん URL をルームの URL（<code>https://ccfolia.com/rooms/{ルームID}</code>）にして、ルームの画面が映ったら、キャラの URL に戻してください（1 回やれば覚えています。ログインは要りません）。</li>
         <li data-i18n>2 人目からは、<b>「ソースを追加」→「ブラウザ」で新しく作り</b>、URL と CSS をそのキャラのものにします。<b>ブラウザソースは OBS の仕様で複製できず</b>（「複製を貼り付け」は灰色のまま）、「参照を貼り付け」で増やすと全員が同じキャラになってしまいます。大きさや位置は、右クリック →「変換をコピー」→「変換を貼り付け」でそろえられます。</li>
       </ol>
       <h2>ココフォリアでの設定</h2>
       <ul>
         <li data-i18n>キャラの「ステータス」の<b>並び順</b>が、1本目・2本目…の色になります（例: HP → MP → SAN）。</li>
         <li data-i18n>チャットで <code>:HP-3</code> <code>:SAN=45</code> のように打つと、OBS 側もすぐに変わります。</li>
-        <li>「ステータスを隠す」にしたキャラは、持ち主以外にはバーが表示されません。</li>
+        <li>「ステータスを隠す」にしたキャラは、持ち主以外にはバーが表示されません。映すときは、OBS でソースを右クリック →「対話」から、持ち主のアカウントでココフォリアにログインします。</li>
       </ul>
       <h2>PC に入れたフォントを使うとき</h2>
       <ul>
@@ -691,18 +697,18 @@
   ブラウザだけで動く無料ツールです。作った CSS は自由に使えます。<br>
   <span data-i18n>ココフォリアの画面の作りが変わると、表示が崩れることがあります。いずれのサービスとも関係のない<strong>非公式</strong>のツールです。</span><br>
   <a href="https://shiki365.github.io/">ほかのツールも見る（shiki365 のツール置き場）</a> ・ <a href="https://shiki365.github.io/#contact">不具合の報告・感想</a> ・ <a href="https://sabunomisogi.booth.pm/items/8891048">開発を応援する（BOOTH）</a><br>
-  <span>v1.8</span> ・ <span>最終更新</span> 2026-11-03
+  <span>v1.9</span> ・ <span>最終更新</span> 2026-12-24
 </footer>
 
 <!-- ?v= keeps GitHub Pages' cache from mixing old and new files after an update -->
 <script src="presets.v1.js?v=5"></script>
 <script src="shapes.v1.js?v=2"></script>
 <script src="items.v1.js?v=1"></script>
-<script src="model.v1.js?v=4"></script>
+<script src="model.v1.js?v=5"></script>
 <script src="deco.v1.js?v=4"></script>
-<script src="css.v1.js?v=5"></script>
+<script src="css.v1.js?v=6"></script>
 <script src="mock.v1.js?v=3"></script>
 <script src="pcfonts.v2.js"></script>
-<script src="app.v1.js?v=7"></script>
+<script src="app.v1.js?v=8"></script>
 </body>
 </html>

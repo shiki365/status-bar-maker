@@ -65,6 +65,7 @@
       // The sample statuses of the preview come in the page's language (i18n.v1.js).
       preview: { bg: "checker", character: "", statuses: P.SAMPLE_STATUS.map(([label, now, max]) => [window.I18n ? window.I18n.t(label) : label, now, max]), initiative: 12 },
       characters: { room: "", list: [] },
+      guide: { url: true },
       fileBase: "statusbar",
     };
     applyDesign(state, "standard");
